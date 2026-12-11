@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dokan FAQ — Frequently Asked Questions</title>
+<meta name="description" content="Answers to common questions about Dokan: setup, payments and commissions, vendors, subscriptions, pricing and support." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="site-nav.css?v=46" />
+<!-- Page loader: only the header shows until site-nav.js reveals the page (5s failsafe) -->
+<script>(function(d){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('is-loading');setTimeout(function(){d.classList.remove('is-loading')},5000)})(document.documentElement)</script>
+<script>
+  tailwind.config = { theme: { extend: {
+    fontFamily: { display:['Poppins','sans-serif'], body:['Lato','sans-serif'] },
+    colors: { dokan:'#7047EB', title:'#0f172a', heading:'#0E0E0F', para:'#334155',
+      reg:'#575757', lite:'#828282', stroke:'#E9E9E9' },
+  }}};
+</script>
+<style>
+  .wrap { width:100%; max-width:1700px; margin:0 auto; padding-left:102px; padding-right:102px; }
+  @media (max-width:1200px){ .wrap { padding-left:48px; padding-right:48px; } }
+  @media (max-width:700px){ .wrap { padding-left:20px; padding-right:20px; } }
+  body { background:#fff; color:#0f172a; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  html.lenis, html.lenis body { height:auto; }
+  html.lenis-smooth { scroll-behavior:auto !important; }
+
+  /* ── FAQ ── */
+  .fq-wrap { max-width:1360px; margin:0 auto; padding:0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+  .fq-shell { padding:20px 20px 0; }
+  .fq-band { position:relative; background:#F7F8FA; border-radius:24px; padding-bottom:110px; }
+  .fq-hero { padding:210px 0 0; margin-left:calc(300px + 64px); }
+  .fq-eyebrow { font:500 18px 'Lato',sans-serif; color:#7047EB; margin:0 0 18px; }
+  .fq-h1 { margin:0; font:600 68px/1.08 'Poppins',sans-serif; letter-spacing:-.02em; color:#0F172A; }
+  .fq-meta { display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-top:44px; }
+  .fq-search { display:flex; align-items:center; gap:10px; width:min(420px,100%); height:54px; padding:0 18px; border-radius:999px; background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.04); color:#64748B; }
+  .fq-search:focus-within { box-shadow:0 0 0 2px #7047EB; background:#fff; }
+  .fq-search input { flex:1; min-width:0; border:0; outline:0; background:transparent; font:400 16px 'Lato',sans-serif; color:#0F172A; }
+  .fq-note { font:400 16px 'Lato',sans-serif; color:#64748B; }
+  .fq-note a, .fq-empty a { color:#7047EB; font-weight:700; }
+  .fq-grid { display:grid; grid-template-columns:300px minmax(0,1fr); gap:64px; margin-top:88px; align-items:start; }
+  .fq-side { position:sticky; top:110px; display:grid; grid-template-columns:90px 1fr; gap:0 12px; }
+  .fq-side-h { margin:0; font:500 16px 'Lato',sans-serif; color:#0F172A; }
+  .fq-topics { display:flex; flex-direction:column; gap:14px; }
+  .fq-topic { font:400 16px/1.35 'Lato',sans-serif; color:#94A3B8; transition:color .2s; }
+  .fq-topic:hover, .fq-topic.on { color:#0F172A; }
+  .fq-topic.on { font-weight:700; }
+  .fq-topic:focus-visible { outline:2px solid #7047EB; outline-offset:3px; border-radius:4px; }
+  .fq-sec { scroll-margin-top:110px; }
+  .fq-sec + .fq-sec { margin-top:88px; }
+  .fq-h2 { margin:0 0 28px; font:600 36px/1.2 'Poppins',sans-serif; letter-spacing:-.01em; color:#0F172A; }
+  .fq-list { display:flex; flex-direction:column; gap:14px; }
+  .fq-item { position:relative; border:1px solid #E8EAEF; border-radius:14px; background:#fff; transition:background .25s, border-color .25s; }
+  .fq-item:hover { border-color:#D6D9E1; }
+  .fq-item.open { background:#F5F6F8; border-color:#F5F6F8; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); }
+  .fq-q { all:unset; box-sizing:border-box; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; width:100%; padding:28px 28px; font:500 19px/1.45 'Poppins',sans-serif; color:#0F172A; }
+  .fq-q:focus-visible { outline:2px solid #7047EB; outline-offset:-2px; border-radius:14px; }
+  .fq-ic { flex:none; width:40px; height:40px; border-radius:50%; border:1px solid #E2E5EB; display:grid; place-items:center; color:#0F172A; background:#fff; transform:rotate(180deg); transition:transform .3s, background .2s, color .2s; }
+  .fq-q:hover .fq-ic { background:#7047EB; border-color:#7047EB; color:#fff; }
+  .fq-item.open .fq-q { align-items:flex-start; padding-right:12px; }
+  .fq-item.open .fq-ic { transform:none; position:absolute; top:24px; right:24px; background:#EEF0F4; border-color:#EEF0F4; color:#64748B; }
+  .fq-a { padding:28px 84px 28px 12px; }
+  .fq-body { font:400 17px/1.65 'Lato',sans-serif; color:#64748B; }
+  .fq-body p { margin:0; } .fq-body p + p, .fq-body ul + p, .fq-body p + ul { margin-top:12px; }
+  .fq-body ul { margin:0; padding-left:20px; } .fq-body li + li { margin-top:6px; }
+  .fq-body b { color:#334155; } .fq-body a { color:#7047EB; font-weight:700; }
+  .fq-body code { font:500 14px ui-monospace,Menlo,monospace; background:#fff; padding:2px 6px; border-radius:6px; color:#334155; word-break:break-all; }
+  .fq-help { display:inline-flex; align-items:center; gap:6px; margin-top:28px; padding:6px 6px 6px 16px; border-radius:999px; background:#fff; font:500 14px 'Lato',sans-serif; color:#0F172A; }
+  .fq-help span { margin-right:6px; }
+  .fq-v { all:unset; cursor:pointer; width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#94A3B8; transition:color .2s, background .2s; }
+  .fq-v:hover { background:#F5F6F8; } .fq-v:focus-visible { outline:2px solid #7047EB; }
+  .fq-v.up { color:#E11D48; } .fq-v.dn.on { color:#0F172A; }
+  .fq-help.done span { color:#16A34A; }
+  .fq-empty { margin:0; padding:40px; border-radius:14px; background:#F5F6F8; font:400 17px 'Lato',sans-serif; color:#64748B; }
+  .fq-cta { margin:140px 0 140px; padding:64px 72px; border-radius:24px; background:#F7F8FA; display:flex; align-items:center; justify-content:space-between; gap:32px 48px; flex-wrap:wrap; }
+  .fq-cta h2 { margin:0; font:600 40px/1.15 'Poppins',sans-serif; color:#0F172A; letter-spacing:-.01em; }
+  .fq-cta p { margin:14px 0 0; max-width:560px; font:400 18px/1.6 'Lato',sans-serif; color:#64748B; }
+  .fq-cta-btns { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
+  .fq-ghost, .fq-btn { box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; height:60px; border-radius:999px; font:700 17px 'Lato',sans-serif; white-space:nowrap; transition:background .2s, border-color .2s, box-shadow .2s; }
+  .fq-ghost { padding:0 28px; background:#fff; border:1px solid #E2E5EB; color:#0F172A; }
+  .fq-ghost:hover { border-color:#7047EB; color:#7047EB; }
+  .fq-btn { gap:16px; padding:0 8px 0 28px; background:#7047EB; color:#fff; box-shadow:0 14px 30px -14px rgba(112,71,235,.7); }
+  .fq-btn:hover { background:#5F38D9; }
+  .fq-btn-c { width:44px; height:44px; border-radius:50%; background:#fff; color:#7047EB; display:grid; place-items:center; }
+  .fq-btn-c svg { width:18px; height:18px; }
+  .fq-ghost:focus-visible, .fq-btn:focus-visible { outline:2px solid #7047EB; outline-offset:3px; }
+  @media (max-width:1200px) { .fq-grid { grid-template-columns:220px minmax(0,1fr); gap:40px; } .fq-hero { margin-left:calc(220px + 40px); } .fq-side { grid-template-columns:1fr; gap:14px; } .fq-h1 { font-size:56px; } }
+  @media (max-width:1023px) {
+    .fq-hero { margin-left:0; padding-top:160px; } .fq-band { padding-bottom:72px; } .fq-h1 { font-size:clamp(36px,6vw,52px); }
+    .fq-grid { grid-template-columns:minmax(0,1fr); margin-top:56px; gap:28px; } .fq-side, .fq-main { min-width:0; }
+    .fq-side { position:sticky; top:72px; z-index:5; display:block; margin:0 -20px; padding:12px 20px; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+    .fq-side-h { display:none; }
+    .fq-topics { flex-direction:row; gap:8px; overflow-x:auto; scrollbar-width:none; } .fq-topics::-webkit-scrollbar { display:none; }
+    .fq-topic { flex:none; padding:9px 16px; border-radius:999px; background:#F5F6F8; font-size:15px; color:#64748B; }
+    .fq-topic.on { background:#0F172A; color:#fff; }
+    .fq-item.open { grid-template-columns:1fr; }
+    .fq-a { padding:0 28px 28px; }
+    .fq-item.open .fq-q { padding-right:84px; }
+  }
+  @media (max-width:640px) {
+    .fq-hero { padding-top:130px; } .fq-shell { padding:12px 12px 0; } .fq-band { border-radius:20px; padding-bottom:56px; } .fq-h1 { font-size:34px; } .fq-meta { margin-top:28px; }
+    .fq-h2 { font-size:26px; margin-bottom:18px; } .fq-sec + .fq-sec { margin-top:56px; } .fq-sec { scroll-margin-top:140px; }
+    .fq-q { padding:20px; font-size:16px; } .fq-item.open .fq-q { padding-right:72px; } .fq-item.open .fq-ic { top:16px; right:16px; }
+    .fq-a { padding:0 20px 22px; } .fq-body { font-size:16px; }
+    .fq-cta { margin:88px 0 88px; padding:36px 22px; border-radius:20px; } .fq-cta h2 { font-size:28px; }
+    .fq-cta-btns { width:100%; flex-direction:column-reverse; } .fq-cta-btns a { width:100%; }
+  }
+
+  /* ── v2: full-width hero, centred search layout, no topics column ── */
+  .fq-shell { padding:0; }
+  .fq-band { border-radius:0; padding-bottom:120px; overflow:hidden; isolation:isolate; background:#FBFAFD; }
+  /* soft iridescent arc on the right, like a light prism */
+  .fq-band::before { content:""; position:absolute; z-index:-1; inset:-20% -30% -20% 30%; pointer-events:none; filter:blur(28px);
+    background:radial-gradient(ellipse 62% 78% at 100% 62%,
+      rgba(251,250,253,0) 0 54%, rgba(196,160,255,.85) 58%, rgba(120,170,255,.85) 62%, rgba(110,225,240,.8) 65.5%,
+      rgba(170,240,170,.7) 69%, rgba(255,240,150,.7) 73%, rgba(255,190,200,.65) 79%, rgba(255,205,225,.35) 86%, rgba(251,250,253,0) 95%); }
+  .fq-band::after { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+    background:linear-gradient(90deg, #FBFAFD 0%, rgba(251,250,253,.85) 38%, rgba(251,250,253,0) 62%); }
+  .fq-hero { margin:0 auto; padding:200px 0 0; max-width:980px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .fq-h1 { font-size:64px; }
+  .fq-search { width:min(720px,100%); height:64px; margin-top:44px; padding:0 14px 0 22px; gap:14px; border-radius:999px; background:#fff;
+    box-shadow:0 0 0 1px #ECEDF2, 0 0 0 4px rgba(236,237,242,.6), 0 16px 32px -20px rgba(15,23,42,.14); }
+  .fq-search:focus-within { box-shadow:0 0 0 1px #7047EB, 0 0 0 4px rgba(112,71,235,.12), 0 16px 32px -20px rgba(15,23,42,.14); }
+  .fq-search svg { flex:none; color:#64748B; }
+  .fq-search input { font-size:18px; }
+  .fq-search input::-webkit-search-cancel-button { cursor:pointer; }
+  .fq-kbd { display:flex; gap:6px; flex:none; }
+  .fq-kbd kbd { display:grid; place-items:center; min-width:30px; height:30px; padding:0 6px; border-radius:8px; border:1px solid #E5E7EB; background:#fff; font:500 13px 'Lato',sans-serif; color:#94A3B8; }
+  .fq-common { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; margin-top:28px; font:400 16px 'Lato',sans-serif; color:#334155; }
+  .fq-common span { margin-right:4px; }
+  .fq-chip { all:unset; box-sizing:border-box; cursor:pointer; height:40px; padding:0 18px; border-radius:999px; background:rgba(15,23,42,.05); font:500 15px 'Lato',sans-serif; color:#0F172A; transition:background .2s; }
+  .fq-chip:hover { background:rgba(15,23,42,.1); }
+  .fq-chip:focus-visible { outline:2px solid #7047EB; outline-offset:2px; }
+  .fq-chip.on { background:#0F172A; color:#fff; }
+  .fq-grid { grid-template-columns:minmax(0,1fr); max-width:1040px; margin:96px auto 0; }
+  /* question cards use the hero's light grey */
+  .fq-item { background:#F7F8FA; border-color:#F7F8FA; }
+  .fq-item:hover { border-color:#E8EAEF; }
+  .fq-item.open { background:#F2F3F6; border-color:#F2F3F6; }
+  .fq-item.open .fq-ic { background:#fff; border-color:#fff; }
+  .fq-v:hover { background:#F7F8FA; }
+  @media (max-width:1200px) { .fq-hero { margin-left:auto; } .fq-h1 { font-size:56px; } }
+  @media (max-width:1023px) { .fq-hero { padding-top:160px; } .fq-band { padding-bottom:80px; } .fq-grid { margin-top:64px; } .fq-band::before { inset:-10% -60% -10% 10%; } }
+  @media (max-width:640px) {
+    .fq-hero { padding-top:130px; } .fq-band { padding-bottom:56px; } .fq-h1 { font-size:34px; }
+    .fq-search { height:56px; margin-top:28px; } .fq-search input { font-size:16px; } .fq-kbd { display:none; }
+    .fq-common { margin-top:20px; gap:8px; font-size:14px; } .fq-common span { width:100%; margin:0; } .fq-chip { height:36px; padding:0 14px; font-size:14px; }
+    .fq-grid { margin-top:48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body class="font-body">
+<div class="relative bg-white">
+  <div class="fq-shell"><div class="fq-band">
+  <div id="site-nav" data-variant="light" data-top="36"></div>
+  <div class="fq-wrap">
+    <header class="fq-hero">
+      <p class="fq-eyebrow" data-anim>Frequently asked questions</p>
+      <h1 class="fq-h1" data-anim>Everything you need<br class="br-desk" /> to know about Dokan</h1>
+      <label class="fq-search" data-anim><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m17 17-3.6-3.6"/></svg><input type="search" placeholder="Search 27 questions…" aria-label="Search questions" aria-keyshortcuts="Control+K Meta+K" data-fq-search /></label>
+      <div class="fq-common" data-anim><span>Common searches:</span><button type="button" class="fq-chip" data-fq-term="multisite">Multisite</button><button type="button" class="fq-chip" data-fq-term="commission">Commission</button><button type="button" class="fq-chip" data-fq-term="subscription">Subscriptions</button><button type="button" class="fq-chip" data-fq-term="domain">Store domain</button></div>
+    </header>
+  </div>
+  </div></div>
+  <div class="fq-wrap">
+
+    <div class="fq-grid">
+      <div class="fq-main">
+    <section class="fq-sec" id="setup" data-sec>
+      <h2 class="fq-h2">Setup and compatibility</h2>
+      <div class="fq-list">
+      <div class="fq-item open" data-q="is it multisite supported?  dokan does not work with a wordpress multisite setup, but you can use it on a single site within your multisite network. keep the dokan plugin deactivated in network mode and activate it on the site where you want to use it. ">
+        <button class="fq-q" id="q1" aria-expanded="true" aria-controls="a1"><span>Is it multisite supported?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a1" role="region" aria-labelledby="q1">
+          <div class="fq-body"><p>Dokan does not work with a WordPress multisite setup, but you can use it on a single site within your multisite network. Keep the Dokan plugin deactivated in network mode and activate it on the site where you want to use it.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="do i need to purchase any additional plugins or extensions to configure my multi-vendor marketplace?  five integrated modules depend on third-party plugins or extensions that you need to buy separately:   the dokan auction integration module requires the woocommerce simple auction plugin.  the dokan elementor module requires the elementor and elementor pro plugins.  the dokan product addon module requires the woocommerce product addon plugin.  dokan product subscription requires the woocommerce subscription plugin.  the dokan booking integration module requires the woocommerce booking plugin.  ">
+        <button class="fq-q" id="q2" aria-expanded="false" aria-controls="a2"><span>Do I need to purchase any additional plugins or extensions to configure my multi-vendor marketplace?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a2" role="region" aria-labelledby="q2" hidden>
+          <div class="fq-body"><p>Five integrated modules depend on third-party plugins or extensions that you need to buy separately:</p><ul><li>The Dokan Auction Integration module requires the WooCommerce Simple Auction plugin.</li><li>The Dokan Elementor module requires the Elementor and Elementor Pro plugins.</li><li>The Dokan Product Addon module requires the WooCommerce Product Addon plugin.</li><li>Dokan Product Subscription requires the WooCommerce Subscription plugin.</li><li>The Dokan Booking Integration module requires the WooCommerce Booking plugin.</li></ul></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="can the admin control how much resource a specific vendor consumes?  resource control for vendors is unavailable, which means vendors can use unlimited memory. ">
+        <button class="fq-q" id="q3" aria-expanded="false" aria-controls="a3"><span>Can the admin control how much resource a specific vendor consumes?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a3" role="region" aria-labelledby="q3" hidden>
+          <div class="fq-body"><p>Resource control for vendors is unavailable, which means vendors can use unlimited memory.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="is there any way to use a domain or subdomain as the store url?  you cannot use a subdomain as a vendor store url, but the admin can customize the store url from the admin dashboard.  by default the store url looks like this:  https://[yoursite].com/[store]/[vendorstore] . “yoursite” is your domain name, you can rename “store”, and the vendor or vendor store name fills “vendorstore” automatically. ">
+        <button class="fq-q" id="q4" aria-expanded="false" aria-controls="a4"><span>Is there any way to use a domain or subdomain as the store URL?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a4" role="region" aria-labelledby="q4" hidden>
+          <div class="fq-body"><p>You cannot use a subdomain as a vendor store URL, but the admin can customize the store URL from the admin dashboard.</p><p>By default the store URL looks like this: <code>https://[yoursite].com/[store]/[vendorstore]</code>. “yoursite” is your domain name, you can rename “store”, and the vendor or vendor store name fills “vendorstore” automatically.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="does dokan have a saas platform?  yes. dokan provides a software as a service (saas) platform for creating multi-vendor websites without any coding. learn more at  dokan.co/cloud . ">
+        <button class="fq-q" id="q5" aria-expanded="false" aria-controls="a5"><span>Does Dokan have a SaaS platform?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a5" role="region" aria-labelledby="q5" hidden>
+          <div class="fq-body"><p>Yes. Dokan provides a Software as a Service (SaaS) platform for creating multi-vendor websites without any coding. Learn more at <a href="https://dokan.co/cloud/" target="_blank" rel="noopener">dokan.co/cloud</a>.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="fq-sec" id="payments" data-sec>
+      <h2 class="fq-h2">Payments and commissions</h2>
+      <div class="fq-list">
+      <div class="fq-item" data-q="which payment gateways are supported by dokan?  dokan supports two types of payment methods: adaptive and non-adaptive.  dokan stripe connect, dokan stripe express, dokan paypal marketplace, dokan mangopay and dokan razorpay are adaptive payment gateways. they come as built-in modules with dokan pro. all except dokan paypal marketplace are available from the dokan pro professional plan; dokan paypal marketplace is available from the business plan.  when an order is placed with an adaptive payment method, vendor earnings and the admin commission are transferred automatically. dokan stripe express, dokan paypal marketplace, dokan mangopay and dokan razorpay also have a disbursement feature, so the admin can choose whether earnings are transferred right after the order or later.  all other woocommerce-compatible payment gateways work as non-adaptive methods. the whole order amount is held in the admin account, and vendors see their earnings under vendor dashboard › withdraw. the admin can set a minimum withdrawal limit; once a vendor reaches it they send a withdrawal request, and the admin transfers the amount and marks the request as approved. ">
+        <button class="fq-q" id="q6" aria-expanded="false" aria-controls="a6"><span>Which payment gateways are supported by Dokan?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a6" role="region" aria-labelledby="q6" hidden>
+          <div class="fq-body"><p>Dokan supports two types of payment methods: adaptive and non-adaptive.</p><p>Dokan Stripe Connect, Dokan Stripe Express, Dokan PayPal Marketplace, Dokan Mangopay and Dokan Razorpay are adaptive payment gateways. They come as built-in modules with Dokan Pro. All except Dokan PayPal Marketplace are available from the Dokan Pro Professional plan; Dokan PayPal Marketplace is available from the Business plan.</p><p>When an order is placed with an adaptive payment method, vendor earnings and the admin commission are transferred automatically. Dokan Stripe Express, Dokan PayPal Marketplace, Dokan Mangopay and Dokan Razorpay also have a disbursement feature, so the admin can choose whether earnings are transferred right after the order or later.</p><p>All other WooCommerce-compatible payment gateways work as non-adaptive methods. The whole order amount is held in the admin account, and vendors see their earnings under Vendor Dashboard › Withdraw. The admin can set a minimum withdrawal limit; once a vendor reaches it they send a withdrawal request, and the admin transfers the amount and marks the request as approved.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="what kind of commissions can be set in dokan?  you can set three types of commission:    percentage:  a percentage of each sale.   flat rate:  a fixed amount earned per sale.   combined (pro):  a flat fee plus a percentage, for more control.   all types can be configured globally and per vendor, and with dokan pro also per category and per product. more details are in the documentation. ">
+        <button class="fq-q" id="q7" aria-expanded="false" aria-controls="a7"><span>What kind of commissions can be set in Dokan?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a7" role="region" aria-labelledby="q7" hidden>
+          <div class="fq-body"><p>You can set three types of commission:</p><ul><li><b>Percentage:</b> a percentage of each sale.</li><li><b>Flat rate:</b> a fixed amount earned per sale.</li><li><b>Combined (Pro):</b> a flat fee plus a percentage, for more control.</li></ul><p>All types can be configured globally and per vendor, and with Dokan Pro also per category and per product. More details are in the documentation.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="does the dokan plugin support multicurrency?  dokan supports multiple currencies through its payment gateways, especially the dokan paypal marketplace module and stripe express, which also offers google pay and apple pay. ">
+        <button class="fq-q" id="q8" aria-expanded="false" aria-controls="a8"><span>Does the Dokan plugin support multicurrency?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a8" role="region" aria-labelledby="q8" hidden>
+          <div class="fq-body"><p>Dokan supports multiple currencies through its payment gateways, especially the Dokan PayPal Marketplace module and Stripe Express, which also offers Google Pay and Apple Pay.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="which cryptocurrency payment gateway can be used with dokan?  dokan has no built-in cryptocurrency payment gateway. a third-party plugin, “woocommerce bitcoin / altcoin payment gateway”, can be used with dokan as a non-adaptive payment method. ">
+        <button class="fq-q" id="q9" aria-expanded="false" aria-controls="a9"><span>Which cryptocurrency payment gateway can be used with Dokan?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a9" role="region" aria-labelledby="q9" hidden>
+          <div class="fq-body"><p>Dokan has no built-in cryptocurrency payment gateway. A third-party plugin, “WooCommerce Bitcoin / AltCoin Payment Gateway”, can be used with Dokan as a non-adaptive payment method.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="fq-sec" id="vendors" data-sec>
+      <h2 class="fq-h2">Vendors and stores</h2>
+      <div class="fq-list">
+      <div class="fq-item" data-q="can vendors add staff members to manage their store?  yes. with the vendor staff manager module, vendors can create staff accounts, each with its own user id, and assign them specific permissions. it helps stores with many products and orders share the work. the feature is available in the dokan pro business and enterprise plans. ">
+        <button class="fq-q" id="q10" aria-expanded="false" aria-controls="a10"><span>Can vendors add staff members to manage their store?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a10" role="region" aria-labelledby="q10" hidden>
+          <div class="fq-body"><p>Yes. With the Vendor Staff Manager module, vendors can create staff accounts, each with its own user ID, and assign them specific permissions. It helps stores with many products and orders share the work. The feature is available in the Dokan Pro Business and Enterprise plans.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="can the vendor change the shipping status of an order or product?  yes. since dokan pro v3.2.4, the dokan shipping status feature lets vendors create shipments and update them as the shipment progresses. customers can use it to track their orders too. read more in the documentation. ">
+        <button class="fq-q" id="q11" aria-expanded="false" aria-controls="a11"><span>Can the vendor change the shipping status of an order or product?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a11" role="region" aria-labelledby="q11" hidden>
+          <div class="fq-body"><p>Yes. Since Dokan Pro v3.2.4, the Dokan Shipping Status feature lets vendors create shipments and update them as the shipment progresses. Customers can use it to track their orders too. Read more in the documentation.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="can customers contact the vendor via whatsapp?  yes. the dokan pro business plan offers several ways for customers to chat directly with sellers, including whatsapp live chat, facebook messenger, talkjs and tawk.to. ">
+        <button class="fq-q" id="q12" aria-expanded="false" aria-controls="a12"><span>Can customers contact the vendor via WhatsApp?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a12" role="region" aria-labelledby="q12" hidden>
+          <div class="fq-body"><p>Yes. The Dokan Pro Business plan offers several ways for customers to chat directly with sellers, including WhatsApp Live Chat, Facebook Messenger, TalkJS and Tawk.to.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="is there any additional cost involved in using the live chat module?  the dokan live chat module itself costs nothing extra, but your chat provider can. facebook messenger, tawk.to and whatsapp are free to use; talkjs is the only one with an additional fee. ">
+        <button class="fq-q" id="q13" aria-expanded="false" aria-controls="a13"><span>Is there any additional cost involved in using the Live Chat module?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a13" role="region" aria-labelledby="q13" hidden>
+          <div class="fq-body"><p>The Dokan Live Chat module itself costs nothing extra, but your chat provider can. Facebook Messenger, Tawk.to and WhatsApp are free to use; TalkJS is the only one with an additional fee.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="does dokan have support for affiliate products?  dokan pro lets vendors add external/affiliate products that send customers to the affiliate site. dokan does not offer any other affiliate features at the moment. ">
+        <button class="fq-q" id="q14" aria-expanded="false" aria-controls="a14"><span>Does Dokan have support for affiliate products?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a14" role="region" aria-labelledby="q14" hidden>
+          <div class="fq-body"><p>Dokan Pro lets vendors add External/Affiliate products that send customers to the affiliate site. Dokan does not offer any other affiliate features at the moment.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="fq-sec" id="subscriptions" data-sec>
+      <h2 class="fq-h2">Vendor subscriptions</h2>
+      <div class="fq-list">
+      <div class="fq-item" data-q="how many types of subscription renewals are there in dokan?  there are two types:    recurring:  renewed every month, every year or after a set number of days. auto-renewal needs a supported payment gateway; currently dokan stripe connect, dokan stripe express and dokan paypal marketplace support it.   non-recurring:  a one-time purchase that is not renewed automatically. if the admin sets a time limit, the vendor needs to buy the plan again to continue. any payment method can be used.  ">
+        <button class="fq-q" id="q15" aria-expanded="false" aria-controls="a15"><span>How many types of subscription renewals are there in Dokan?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a15" role="region" aria-labelledby="q15" hidden>
+          <div class="fq-body"><p>There are two types:</p><ul><li><b>Recurring:</b> renewed every month, every year or after a set number of days. Auto-renewal needs a supported payment gateway; currently Dokan Stripe Connect, Dokan Stripe Express and Dokan PayPal Marketplace support it.</li><li><b>Non-recurring:</b> a one-time purchase that is not renewed automatically. If the admin sets a time limit, the vendor needs to buy the plan again to continue. Any payment method can be used.</li></ul></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="why is an account created automatically when purchasing a vendor subscription?  woocommerce does not allow buying a subscription package without a registered account. so when a subscription plan is on the registration form, an account is created for the user before moving to the checkout page. ">
+        <button class="fq-q" id="q16" aria-expanded="false" aria-controls="a16"><span>Why is an account created automatically when purchasing a vendor subscription?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a16" role="region" aria-labelledby="q16" hidden>
+          <div class="fq-body"><p>WooCommerce does not allow buying a subscription package without a registered account. So when a subscription plan is on the registration form, an account is created for the user before moving to the checkout page.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="fq-sec" id="pricing" data-sec>
+      <h2 class="fq-h2">Plans and pricing</h2>
+      <div class="fq-list">
+      <div class="fq-item" data-q="can i purchase the modules separately?  modules come with each plan and cannot be bought individually. if you are on a plan lower than dokan pro business or enterprise, two modules can be bought separately:   dokan woocommerce booking  dokan simple auctions   see the modules page for which modules come with each plan. ">
+        <button class="fq-q" id="q17" aria-expanded="false" aria-controls="a17"><span>Can I purchase the modules separately?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a17" role="region" aria-labelledby="q17" hidden>
+          <div class="fq-body"><p>Modules come with each plan and cannot be bought individually. If you are on a plan lower than Dokan Pro Business or Enterprise, two modules can be bought separately:</p><ul><li>Dokan WooCommerce Booking</li><li>Dokan Simple Auctions</li></ul><p>See the modules page for which modules come with each plan.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="is it possible to upgrade the yearly starter plan to other plans?  yes. you can upgrade from the starter yearly plan to the dokan pro professional, business or enterprise yearly plans from dokan.co account › subscription. find more details in the documentation. ">
+        <button class="fq-q" id="q18" aria-expanded="false" aria-controls="a18"><span>Is it possible to upgrade the yearly Starter plan to other plans?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a18" role="region" aria-labelledby="q18" hidden>
+          <div class="fq-body"><p>Yes. You can upgrade from the Starter yearly plan to the Dokan Pro Professional, Business or Enterprise yearly plans from Dokan.co Account › Subscription. Find more details in the documentation.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="do you have a monthly subscription for the dokan plugin?  no. we currently only offer yearly subscription plans. ">
+        <button class="fq-q" id="q19" aria-expanded="false" aria-controls="a19"><span>Do you have a monthly subscription for the Dokan plugin?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a19" role="region" aria-labelledby="q19" hidden>
+          <div class="fq-body"><p>No. We currently only offer yearly subscription plans.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="do you have a lifetime subscription?  yes. a lifetime subscription gives continuous access, premium benefits and lifetime updates for a one-time payment, with no recurring fees. see the pricing page or contact us to find out more. ">
+        <button class="fq-q" id="q20" aria-expanded="false" aria-controls="a20"><span>Do you have a lifetime subscription?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a20" role="region" aria-labelledby="q20" hidden>
+          <div class="fq-body"><p>Yes. A lifetime subscription gives continuous access, premium benefits and lifetime updates for a one-time payment, with no recurring fees. See the pricing page or contact us to find out more.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="does the pricing include tax?  all dokan prices exclude tax. our payment gateway calculates the tax automatically based on your region. ">
+        <button class="fq-q" id="q21" aria-expanded="false" aria-controls="a21"><span>Does the pricing include tax?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a21" role="region" aria-labelledby="q21" hidden>
+          <div class="fq-body"><p>All Dokan prices exclude tax. Our payment gateway calculates the tax automatically based on your region.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="are coupons usable only once, or are they applied again at renewal?  discounts apply only to the first purchase. each renewal is charged at the full price of the plan. ">
+        <button class="fq-q" id="q22" aria-expanded="false" aria-controls="a22"><span>Are coupons usable only once, or are they applied again at renewal?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a22" role="region" aria-labelledby="q22" hidden>
+          <div class="fq-body"><p>Discounts apply only to the first purchase. Each renewal is charged at the full price of the plan.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="what will happen if i don’t renew my license?  you need an active license to keep using the premium features. without renewal you lose access to premium features, updates and support, and an outdated setup may run into problems. ">
+        <button class="fq-q" id="q23" aria-expanded="false" aria-controls="a23"><span>What will happen if I don’t renew my license?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a23" role="region" aria-labelledby="q23" hidden>
+          <div class="fq-body"><p>You need an active license to keep using the premium features. Without renewal you lose access to premium features, updates and support, and an outdated setup may run into problems.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="how can i cancel my subscription?  go to dokan.co account › subscriptions and cancel your subscription from there. ">
+        <button class="fq-q" id="q24" aria-expanded="false" aria-controls="a24"><span>How can I cancel my subscription?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a24" role="region" aria-labelledby="q24" hidden>
+          <div class="fq-body"><p>Go to Dokan.co Account › Subscriptions and cancel your subscription from there.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+    <section class="fq-sec" id="support" data-sec>
+      <h2 class="fq-h2">Support and security</h2>
+      <div class="fq-list">
+      <div class="fq-item" data-q="what is 1 hour of theme compatibility? what is 1 hour of basic installation?  if your theme has an issue with the dokan layout, such as store pages or other front-end design problems, we will guide you and sort it out within 1 hour.  for installation, we help you install and configure the plugin: we check the basic permalink setup, page settings and some basic admin settings. share your admin credentials and ftp details in our support channel and we will get dokan up and running for you. ">
+        <button class="fq-q" id="q25" aria-expanded="false" aria-controls="a25"><span>What is 1 hour of theme compatibility? What is 1 hour of basic installation?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a25" role="region" aria-labelledby="q25" hidden>
+          <div class="fq-body"><p>If your theme has an issue with the Dokan layout, such as store pages or other front-end design problems, we will guide you and sort it out within 1 hour.</p><p>For installation, we help you install and configure the plugin: we check the basic permalink setup, page settings and some basic admin settings. Share your admin credentials and FTP details in our support channel and we will get Dokan up and running for you.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="will i get phone or video call support?  we do not provide phone or video call support. for pre-sales questions, reach us via live chat; for technical help, create a topic on the wordpress.org forum. dokan pro customers get technical help through our ticketing system. ">
+        <button class="fq-q" id="q26" aria-expanded="false" aria-controls="a26"><span>Will I get phone or video call support?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a26" role="region" aria-labelledby="q26" hidden>
+          <div class="fq-body"><p>We do not provide phone or video call support. For pre-sales questions, reach us via live chat; for technical help, create a topic on the WordPress.org forum. Dokan Pro customers get technical help through our ticketing system.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="fq-item" data-q="how can i report security bugs?  report security bugs through the patchstack vulnerability disclosure program. the patchstack team helps validate, triage and handle security vulnerabilities. ">
+        <button class="fq-q" id="q27" aria-expanded="false" aria-controls="a27"><span>How can I report security bugs?</span><span class="fq-ic"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11"/><path d="M5.5 9 10 4.5 14.5 9"/></svg></span></button>
+        <div class="fq-a" id="a27" role="region" aria-labelledby="q27" hidden>
+          <div class="fq-body"><p>Report security bugs through the Patchstack Vulnerability Disclosure Program. The Patchstack team helps validate, triage and handle security vulnerabilities.</p></div>
+          <div class="fq-help"><span>Is this helpful?</span><button class="fq-v up" aria-label="Yes, helpful"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 17s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.2a3.6 3.6 0 0 1 6.5 2.2C16.5 13.1 10 17 10 17z" fill="currentColor"/></svg></button><button class="fq-v dn" aria-label="Not helpful"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 11V3.5H3.5V11H6zM6 11l3.4 5.6c.9 0 1.6-.8 1.4-1.7L10.3 12h4.6c.9 0 1.6-.9 1.3-1.8l-1.6-5.4A1.8 1.8 0 0 0 12.9 3.5H6"/></svg></button></div>
+        </div>
+      </div>
+      </div>
+    </section>
+        <p class="fq-empty" hidden data-fq-empty>No questions match your search. Try another word, or <a href="https://app.dokan.co/support/create" target="_blank" rel="noopener">ask our support team</a>.</p>
+      </div>
+    </div>
+
+    <section class="fq-cta" data-anim>
+      <div>
+        <h2>Still have questions?</h2>
+        <p>Talk to our team about your marketplace, your plan or a technical issue. We’ll get back to you as soon as possible.</p>
+      </div>
+      <div class="fq-cta-btns">
+        <a href="https://calendly.com/dokan-support/30min" target="_blank" rel="noopener" class="fq-ghost">Book a Free Call</a>
+        <a href="https://app.dokan.co/support/create" target="_blank" rel="noopener" class="fq-btn">Contact Support<span class="fq-btn-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+
+<footer class="bg-black text-white">
+  <div class="wrap pt-[90px] pb-[40px]">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-10 gap-y-14">
+      <!-- col 1 -->
+      <div>
+        <a href="#" class="inline-block mb-9">
+          <img src="Media/Dokan%20Logos/Dokan%20Logo-Dark%20Footer.svg" alt="Dokan"
+               width="139" height="38" class="w-[139px] h-[38px]" />
+        </a>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="About Us|Brand Assets|Changelog|Contact Us|Career"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5">Use Cases</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Fashion|Furniture|Print on demand|Electronics|Auction|Booking|View All"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5">Demo's</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Dokan WordPress Plugin|Dokan Mobile App|Delivery Driver App|Otel Theme"></ul>
+      </div>
+      <!-- col 2 -->
+      <div>
+        <h5 class="font-display font-semibold text-[17px] mb-5">Resources</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Blogs|Documentation|FAQs|Video Tutorials|Webinars"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5">Policies</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Privacy Policy|Terms of Sevice|Support Policy|Affiliate Policy|Refund Policy"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5 leading-snug">Support &amp;<br />Success Stories</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Success Stories|Testimonials|Support"></ul>
+      </div>
+      <!-- col 3 -->
+      <div>
+        <h5 class="font-display font-semibold text-[17px] mb-5">Important Links</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Modules|Features|Payment Integrations|Compatible Plugins|Compatible Themes|Compare"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5">Solutions</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Marketplace (Hosted by you)|eCommerce Shop (Hosted by us)|Marketplace (Hosted by us)|Mobile App|Delivery Driver App|Otel Theme|Dokan Care|wePOS|StoreGrowth|weLab"></ul>
+      </div>
+      <!-- col 4 -->
+      <div>
+        <h5 class="font-display font-semibold text-[17px] mb-5 leading-snug">Partnership<br />&amp; Affiliate</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Partner with Us|Join Our Affiliate Program|Affiliate Policy|Affiliate|Influencer Program"></ul>
+        <h5 class="font-display font-semibold text-[17px] mt-9 mb-5 leading-snug">Guide to Build a<br />Marketplace Like</h5>
+        <ul class="space-y-[13px] font-body text-[15px] text-white/70" data-links="Etsy|Amazon|eBay|Alibaba|Airbnb|More Examples"></ul>
+      </div>
+    </div>
+
+    <div class="mt-[90px] flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+      <div>
+        <h5 class="font-display font-bold text-[22px] mb-5">Keep Updated</h5>
+        <form class="flex items-center bg-white rounded-full p-1.5 w-full max-w-[278px]" onsubmit="return false">
+          <input type="email" placeholder="Your email address" class="flex-1 min-w-0 bg-transparent font-body text-heading text-[14px] px-4 py-2 outline-none placeholder:text-lite" />
+          <button class="rounded-full bg-dokan hover:bg-[#5d36d6] transition-colors px-4 py-2.5 font-body font-bold text-[13px] text-white whitespace-nowrap">Stay Updated</button>
+        </form>
+      </div>
+      <div class="flex flex-col items-start lg:items-end gap-6">
+        <div class="flex items-center gap-3" id="socials"></div>
+        <div class="flex flex-wrap items-center gap-4 text-white/70 font-body text-[13px]">
+          <span class="rounded bg-[#15151b] px-3 py-1.5 flex items-center gap-2"><span class="font-bold text-[10px] text-dokan">GDPR</span> Compliant</span>
+          <span class="text-white/20">|</span>
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-[#22C55E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            Secure Payment
+          </span>
+          <span class="text-white/20">|</span>
+          <span class="font-display font-bold italic text-white/90 text-[15px]">stripe</span>
+          <span class="text-white/20">|</span>
+          <span class="font-display font-bold italic text-[15px]"><span class="text-[#4B96D8]">Pay</span><span class="text-[#8ECBEE]">Pal</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-7 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 font-body text-[13px] text-white/60">
+      <span class="flex items-center gap-2">A <span class="font-bold text-white">weDevs</span> Product</span>
+      <span>© 2025, Dokan. All Rights Reserved.</span>
+      <button class="flex items-center gap-1.5 hover:text-white transition-colors">
+        English <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script src="demos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="site-nav.js?v=45"></script>
+<script>
+(function () {
+  var socials = [
+    ['#1877F2','<path fill="#fff" d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.4-1.3H16V5.8c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.3V14h2.3v7h2.9z"/>'],
+    ['#000000','<path fill="#fff" d="M14.2 10.6L19 5.5h-1.4l-3.7 4-3-4H7l4.5 6-4.5 5h1.4l3.9-4.3 3.1 4.3H19l-4.8-6.6z"/>'],
+    ['#FF0000','<path fill="#fff" d="M18.6 9.2c-.2-.7-.7-1.2-1.4-1.4C15.9 7.5 12 7.5 12 7.5s-3.9 0-5.2.3c-.7.2-1.2.7-1.4 1.4C5.1 10.5 5.1 12 5.1 12s0 1.5.3 2.8c.2.7.7 1.2 1.4 1.4 1.3.3 5.2.3 5.2.3s3.9 0 5.2-.3c.7-.2 1.2-.7 1.4-1.4.3-1.3.3-2.8.3-2.8s0-1.5-.3-2.8zM10.8 14.3V9.7l3.9 2.3-3.9 2.3z"/>'],
+    ['#0A66C2','<path fill="#fff" d="M9 10.5H6.7V18H9v-7.5zM7.8 9.4c.8 0 1.3-.5 1.3-1.2 0-.7-.5-1.2-1.3-1.2S6.6 7.5 6.6 8.2c0 .7.5 1.2 1.2 1.2zM18 18v-4.3c0-2.2-1.2-3.3-2.8-3.3-1.3 0-1.9.7-2.2 1.2v-1h-2.3c0 .6 0 7.4 0 7.4H13v-4.2c0-.2 0-.4.1-.6.2-.4.6-.9 1.3-.9.9 0 1.3.7 1.3 1.7V18H18z"/>'],
+    ['#111111','<path fill="#fff" d="M7.5 8.2c-1.4 0-2.4 1.6-2.4 3.4 0 1.5.7 2.5 1.8 2.5.9 0 1.5-.6 2.4-2.2l.9-1.6c.3.5.6 1 .9 1.5-.4.6-.8 1.2-1.1 1.5-.9 1-1.6 1.4-2.6 1.4-1.9 0-3-1.6-3-3.9 0-2.6 1.5-4.6 3.4-4.6 1.2 0 2 .6 2.9 1.9.6-.9 1.4-1.9 2.8-1.9 1.9 0 3.3 2 3.3 4.6 0 2.3-1.1 3.9-2.9 3.9-.6 0-1.1-.2-1.6-.6.3-.4.5-.7.8-1.1.3.2.5.3.8.3 1 0 1.5-1 1.5-2.5 0-1.8-.9-3.4-2.3-3.4-.8 0-1.4.6-2.2 1.9l-.8 1.4c-1 1.8-1.9 2.9-3.3 2.9z"/>'],
+  ];
+  var FOOTER_ROUTES = { 'Modules':'modules.html', 'Blogs':'blog.html',
+    'Testimonials':'testimonials.html', 'Compatible Themes':'themes.html',
+    'Dokan WordPress Plugin':'demo.html' };
+  document.querySelectorAll('[data-links]').forEach(function (ul) {
+    ul.dataset.links.split('|').forEach(function (t) {
+      var li = document.createElement('li');
+      li.innerHTML = '<a href="' + (FOOTER_ROUTES[t] || '#') + '" class="hover:text-white transition-colors">' + t + '</a>';
+      ul.appendChild(li);
+    });
+  });
+  var sw = document.getElementById('socials');
+  if (sw) socials.forEach(function (x) {
+    var a = document.createElement('a');
+    a.href = '#'; a.className = 'grid place-items-center h-[34px] w-[34px] rounded-full';
+    a.style.background = x[0];
+    a.innerHTML = '<svg viewBox="0 0 24 24" class="w-full h-full">' + x[1] + '</svg>';
+    sw.appendChild(a);
+  });
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap || !window.ScrollTrigger || reduced) return;
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !window.matchMedia('(hover:none)').matches) {
+    var lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  gsap.from('.site-nav .menu-row > *', { y:-16, opacity:0, duration:.6, stagger:.08, ease:'power3.out' });
+  /* scroll reveals replay on every pass (shared helper in site-nav.js) */
+  gsap.utils.toArray('[data-anim]').forEach(function (el) { dokanReveal(el); });
+  document.querySelectorAll('[data-stagger]').forEach(function (host) {
+    dokanReveal(host.children, { trigger:host, start:'top 86%', y:34, duration:.7, stagger:.06 });
+  });
+  window.addEventListener('load', function () {
+    ScrollTrigger.refresh();
+    setTimeout(function () {
+      document.querySelectorAll('[data-anim], [data-stagger] > *').forEach(function (el) {
+        if (parseFloat(getComputedStyle(el).opacity) < 0.05) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) gsap.set(el, { clearProps:'opacity,transform' });
+        }
+      });
+    }, 1200);
+  });
+  var rt; window.addEventListener('resize', function () {
+    clearTimeout(rt); rt = setTimeout(function () { ScrollTrigger.refresh(); }, 200);
+  });
+})();
+</script>
+<script>
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.fq-item'));
+  function setOpen(it, on) {
+    it.classList.toggle('open', on);
+    it.querySelector('.fq-q').setAttribute('aria-expanded', on ? 'true' : 'false');
+    it.querySelector('.fq-a').hidden = !on;
+  }
+  items.forEach(function (it) {
+    it.querySelector('.fq-q').addEventListener('click', function () {
+      var on = !it.classList.contains('open');
+      it.parentNode.querySelectorAll('.fq-item.open').forEach(function (o) { if (o !== it) setOpen(o, false); });
+      setOpen(it, on);
+    });
+    it.querySelectorAll('.fq-v').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var h = b.parentNode; h.querySelectorAll('.fq-v').forEach(function (x) { x.classList.toggle('on', x === b); });
+        h.classList.add('done'); h.querySelector('span').textContent = 'Thanks for the feedback';
+      });
+    });
+  });
+  /* topics: smooth jump + highlight the section in view */
+  var links = [].slice.call(document.querySelectorAll('.fq-topic'));
+  var secs = [].slice.call(document.querySelectorAll('[data-sec]'));
+  function mark(id) { links.forEach(function (l) { var on = l.dataset.topic === id; l.classList.toggle('on', on); if (on && l.scrollIntoView && window.innerWidth < 1024) { var p = l.parentNode; p.scrollTo({ left: l.offsetLeft - 20, behavior: 'smooth' }); } }); }
+  links.forEach(function (l) { l.addEventListener('click', function (e) {
+    var s = document.getElementById(l.dataset.topic); if (!s) return; e.preventDefault();
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' }); mark(l.dataset.topic);
+  }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
+    secs.forEach(function (s) { io.observe(s); });
+  }
+  /* search */
+  var inp = document.querySelector('[data-fq-search]'), empty = document.querySelector('[data-fq-empty]');
+  if (inp) inp.addEventListener('input', function () {
+    var q = inp.value.trim().toLowerCase(), any = false;
+    secs.forEach(function (s) {
+      var vis = 0;
+      s.querySelectorAll('.fq-item').forEach(function (it) { var m = !q || it.dataset.q.indexOf(q) > -1; it.hidden = !m; if (m) vis++; });
+      s.hidden = vis === 0; if (vis) any = true;
+    });
+    empty.hidden = any;
+  });
+  /* common searches + Cmd/Ctrl+K */
+  var chips = [].slice.call(document.querySelectorAll('[data-fq-term]'));
+  chips.forEach(function (c) { c.addEventListener('click', function () {
+    var on = !c.classList.contains('on');
+    chips.forEach(function (x) { x.classList.toggle('on', on && x === c); });
+    inp.value = on ? c.dataset.fqTerm : ''; inp.dispatchEvent(new Event('input'));
+    var first = document.querySelector('.fq-sec:not([hidden])'); if (on && first) first.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }); });
+  if (inp) inp.addEventListener('input', function (e) { if (e.isTrusted) chips.forEach(function (x) { x.classList.remove('on'); }); });
+  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K') && inp) { e.preventDefault(); inp.focus(); } });
+})();
+</script>
+</body>
+</html>
