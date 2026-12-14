@@ -144,8 +144,8 @@
   .tp-card { display:block; border-radius:20px; overflow:hidden; }
   .tp-card img { display:block; width:100%; height:auto; aspect-ratio:1059/795; }
   @media (hover:hover) {
-    .tp-card { transition:transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s; }
-    .tp-card:hover { transform:translateY(-6px); box-shadow:0 22px 44px -22px rgba(20,20,40,.30); }
+    .tp-card { transition:transform .35s cubic-bezier(.22,.61,.36,1); }
+    .tp-card:hover { transform:translateY(-6px); }
   }
 
 
@@ -159,11 +159,11 @@
   .tps-sub { position:absolute; left:7cqw; top:13.6cqw; right:18cqw; font-family:'Lato',sans-serif; font-size:2.6cqw;
     line-height:1.4; color:#475569; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .tps-go { position:absolute; right:6cqw; top:6cqw; display:grid; place-items:center; width:7.6cqw; height:7.6cqw;
-    border-radius:50%; background:#fff; color:#0f172a; box-shadow:0 6px 18px -10px rgba(20,20,40,.35);
+    border-radius:50%; background:#fff; color:#0f172a;
     transition:background-color .25s, color .25s; }
   .tps-go svg { width:3.6cqw; height:3.6cqw; }
-  .tps-win { position:absolute; left:7cqw; top:23cqw; width:100cqw; aspect-ratio:590/300; overflow:hidden;
-    border-radius:1.6cqw 0 0 0; background:#fff; box-shadow:0 18px 40px -18px rgba(20,20,40,.35), 0 0 0 1px rgba(15,23,42,.06); }
+  .tps-win { position:absolute; left:7cqw; top:23cqw; right:0; bottom:0; overflow:hidden;
+    border-radius:1.6cqw 0 0 0; background:#fff; }
   .tp-card .tps-win img { width:100%; height:100%; aspect-ratio:auto; object-fit:cover; object-position:top left; }
   @media (hover:hover) {
     .tp-shot:hover .tps-go { background:#7047EB; color:#fff; }
@@ -356,13 +356,6 @@
     <div class="tp-cols">
       <aside class="tp-side" aria-label="Filter themes" data-anim>
         <div class="flt-group">
-          <h3 class="flt-h">Price</h3>
-          <ul class="flt-list">
-            <li><label class="flt"><input type="checkbox" name="price" value="free" /><span class="flt-box"></span>Free</label></li>
-            <li><label class="flt"><input type="checkbox" name="price" value="paid" /><span class="flt-box"></span>Paid</label></li>
-          </ul>
-        </div>
-        <div class="flt-group">
           <h3 class="flt-h">Category</h3>
           <ul class="flt-list">
             <li><label class="flt"><input type="checkbox" name="cat" value="auto-parts" /><span class="flt-box"></span>Auto Parts</label></li>
@@ -381,31 +374,13 @@
 
       <div class="tp-main">
         <div class="tp-toolbar" data-anim>
-          <span class="tp-count" id="tpCount">1 - 24 of 86 themes</span>
+          <span class="tp-count" id="tpCount">1 - 24 of 68 themes</span>
           <button type="button" class="tp-sort" id="tpSort" aria-label="Sort themes"><span id="tpSortLabel">Sort</span>
             <img src="Media/Themes%20Page/Icons/chevron-down.svg" width="24" height="24" alt="" />
           </button>
         </div>
 
         <div class="tp-grid" id="tpGrid">
-          <a href="#" class="tp-card" data-name="Sneaker Saga" data-cats="fashion sports" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Sneaker%20Saga.png" width="1059" height="795" alt="Sneaker Saga theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="StyleAddict" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/StyleAddict.png" width="1059" height="795" alt="StyleAddict theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Carryclass" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Carryclass.png" width="1059" height="795" alt="Carryclass theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="GlareGuard" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/GlareGuard.png" width="1059" height="795" alt="GlareGuard theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="StyleCove" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/StyleCove.png" width="1059" height="795" alt="StyleCove theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Crown Fit" data-cats="fashion fitness" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Crown%20Fit.png" width="1059" height="795" alt="Crown Fit theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="TeeTrend" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/TeeTrend.png" width="1059" height="795" alt="TeeTrend theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="TasteBite" data-cats="food" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/TasteBite.png" width="1059" height="795" alt="TasteBite theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Quickmart" data-cats="grocery" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Quickmart.png" width="1059" height="795" alt="Quickmart theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="packPro" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/packPro.png" width="1059" height="795" alt="packPro theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="PageTurner" data-cats="" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/PageTurner.png" width="1059" height="795" alt="PageTurner theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="WristWise" data-cats="fashion jewelry" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/WristWise.png" width="1059" height="795" alt="WristWise theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="ComputerEase" data-cats="electronics" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/ComputerEase.png" width="1059" height="795" alt="ComputerEase theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="ElectroHub" data-cats="electronics" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/ElectroHub.png" width="1059" height="795" alt="ElectroHub theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="SoundSphere" data-cats="electronics" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/SoundSphere.png" width="1059" height="795" alt="SoundSphere theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Chicnest" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Chicnest.png" width="1059" height="795" alt="Chicnest theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Perfectfit" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Perfectfit.png" width="1059" height="795" alt="Perfectfit theme" loading="lazy" /></a>
-          <a href="#" class="tp-card" data-name="Trendhive" data-cats="fashion" data-price=""><img src="Media/Themes%20Page/Third%20party%20theme/Trendhive.png" width="1059" height="795" alt="Trendhive theme" loading="lazy" /></a>
           <a href="https://wpastra.com/pricing/?bsf=432" class="tp-card tp-shot" target="_blank" rel="noopener sponsored" data-name="Astra" data-cats="auto-parts cosmetic electronics fashion fitness food furniture grocery jewelry sports" data-price="paid" style="--tint:#F1ECFF"><span class="tps-name">Astra</span><span class="tps-sub">Websites for Any Purpose</span><span class="tps-go"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span><span class="tps-win"><img src="Media/Themes%20Page/Third%20party%20theme/More/astra.jpg" width="590" height="300" alt="Astra theme preview" loading="lazy" /></span></a>
           <a href="https://1.envato.market/MZP32" class="tp-card tp-shot" target="_blank" rel="noopener sponsored" data-name="Porto" data-cats="electronics fashion jewelry" data-price="paid" style="--tint:#E6F6F2"><span class="tps-name">Porto</span><span class="tps-sub">A Product of p-themes</span><span class="tps-go"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span><span class="tps-win"><img src="Media/Themes%20Page/Third%20party%20theme/More/porto.jpg" width="590" height="300" alt="Porto theme preview" loading="lazy" /></span></a>
           <a href="http://1.envato.market/AWOQYx" class="tp-card tp-shot" target="_blank" rel="noopener sponsored" data-name="Elessi" data-cats="fashion" data-price="paid" style="--tint:#FFF0E4"><span class="tps-name">Elessi</span><span class="tps-sub">A Product of Nasatheme</span><span class="tps-go"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span><span class="tps-win"><img src="Media/Themes%20Page/Third%20party%20theme/More/elessi.jpg" width="590" height="300" alt="Elessi theme preview" loading="lazy" /></span></a>
